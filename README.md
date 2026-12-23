@@ -39,3 +39,55 @@ Open `ospf_monitoring.db` with DB Browser for SQLite, or run:
 ```sql
 SELECT * FROM icmp_logs ORDER BY log_id DESC LIMIT 20;
 ```
+## Running the OSPF Monitor
+
+The OSPF monitoring script collects OSPF neighbor and interface information from nine routers in the GNS3 network and stores the collected data in an SQLite database.
+
+### Network Configuration
+
+- 9 routers (R1 to R9).
+- Area 0: R1, R2, R3.
+- Area 1: R4, R5, R6.
+- Area 2: R7, R8, R9.
+- Routers R2 and R3 act as Area Border Routers (ABRs).
+
+### Requirements
+
+- Python 3.12 or earlier (for the built-in `telnetlib` module).
+- GNS3 with all nine routers running.
+- Router console ports configured from 5075 to 5083.
+
+### How to Run
+
+1. Start the GNS3 topology and wait for OSPF to converge.
+2. Make sure the console ports match the `CONSOLE_PORTS` configuration in `ospf_collector.py`.
+3. Open a terminal in the project directory.
+4. Run:
+
+   `python ospf_collector.py`
+
+### Data Collection
+
+The script connects to each router through Telnet and executes:
+
+- `show ip ospf neighbor`
+- `show ip ospf interface brief`
+
+It parses the command outputs, matches OSPF neighbors with their interfaces, and collects:
+
+- Router ID
+- Area ID
+- Neighbor Router ID
+- Neighbor State
+- Interface
+- OSPF Cost
+- Timestamp
+
+### Monitoring Configuration
+
+- Monitoring duration: 3 hours.
+- Collection interval: 60 seconds (1 minute).
+- Database: `ospf_monitoring.db`.
+- Table: `ospf_logs`.
+
+The SQLite database is created automatically when the script runs.
