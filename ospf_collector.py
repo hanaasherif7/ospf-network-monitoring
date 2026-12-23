@@ -1,4 +1,3 @@
-
 import telnetlib
 import time
 import re
@@ -46,7 +45,8 @@ COLLECTION_INTERVAL = 60  # 1 minute
 
 # Connect to SQLite database
 def connect_database():
-    connection = sqlite3.connect(DB_NAME)
+    connection = sqlite3.connect(DB_NAME, timeout=30)
+    connection.execute("PRAGMA journal_mode=WAL;")
     return connection
 
 

@@ -10,15 +10,15 @@ DURATION_HOURS = 3
 
 # GNS3 console ports (from Topology Summary)
 CONSOLE_PORTS = {
-    "R1": 5010,
-    "R2": 5011,
-    "R3": 5012,
-    "R4": 5013,
-    "R5": 5014,
-    "R6": 5015,
-    "R7": 5016,
-    "R8": 5017,
-    "R9": 5018,
+    "R1": 5075,
+    "R2": 5076,
+    "R3": 5077,
+    "R4": 5078,
+    "R5": 5079,
+    "R6": 5080,
+    "R7": 5081,
+    "R8": 5082,
+    "R9": 5083,
 }
 
 # Internal router interface IPs from the OSPF topology
@@ -128,7 +128,13 @@ def run_cycle():
                 if conn.check_config_mode():
                     conn.exit_config_mode()
                 for dst in destinations:
-                    out = conn.send_command(f"ping {ROUTER_IPS[dst]} repeat 5", read_timeout=20)
+                    out = conn.clear_buffer()
+                    for dst in destinations:
+                        out = conn.send_command(
+                            f"ping {ROUTER_IPS[dst]} repeat 5",
+                            expect_string=rf"{src}#",
+                            read_timeout=20
+                        )
                     lat, loss, status = parse_ping(out)
                     save_log(src, dst, lat, loss, status)
                     done += 1
