@@ -40,7 +40,7 @@ TABLE_NAME = "ospf_logs"
 HOST = "127.0.0.1"
 
 # Monitoring configuration
-MONITORING_DURATION = 2 * 60
+MONITORING_DURATION = 3 * 60 * 60
 COLLECTION_INTERVAL = 60  # 1 minute
 
 
