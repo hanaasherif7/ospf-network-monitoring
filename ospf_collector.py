@@ -48,7 +48,7 @@ CONSOLE_PORTS = {
 # 3. MONITORING CONFIGURATION
 # ==========================================
 
-MONITORING_DURATION = 5 * 60
+MONITORING_DURATION = 3 * 60 * 60
 COLLECTION_INTERVAL = 60
 
 previous_snapshots = {}
