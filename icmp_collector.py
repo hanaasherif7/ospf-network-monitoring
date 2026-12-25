@@ -10,15 +10,15 @@ DURATION_HOURS = 3
 
 # GNS3 console ports (from Topology Summary)
 CONSOLE_PORTS = {
-    "R1": 5075,
-    "R2": 5076,
-    "R3": 5077,
-    "R4": 5078,
-    "R5": 5079,
-    "R6": 5080,
-    "R7": 5081,
-    "R8": 5082,
-    "R9": 5083,
+    "R1": 5010,
+    "R2": 5011,
+    "R3": 5012,
+    "R4": 5013,
+    "R5": 5014,
+    "R6": 5015,
+    "R7": 5016,
+    "R8": 5017,
+    "R9": 5018,
 }
 
 # Internal router interface IPs from the OSPF topology
@@ -34,7 +34,7 @@ ROUTER_IPS = {
     "R9": "10.0.79.1",
 }
 
-# (source_router, destination_router) pairs covering intra-area and inter-area paths
+# (source_router, destination_router) pairs covering R1-R9 and cross-area paths
 PING_PAIRS = [
     ("R1", "R2"),
     ("R1", "R3"),
@@ -131,14 +131,13 @@ def run_cycle():
                 time.sleep(0.5)
                 if conn.check_config_mode():
                     conn.exit_config_mode()
+                conn.clear_buffer()
                 for dst in destinations:
-                    out = conn.clear_buffer()
-                    for dst in destinations:
-                        out = conn.send_command(
-                            f"ping {ROUTER_IPS[dst]} repeat 5",
-                            expect_string=rf"{src}#",
-                            read_timeout=20
-                        )
+                    out = conn.send_command(
+                        f"ping {ROUTER_IPS[dst]} repeat 5",
+                        expect_string=rf"{src}#",
+                        read_timeout=20,
+                    )
                     lat, loss, status = parse_ping(out)
                     save_log(src, dst, lat, loss, status)
                     done += 1
